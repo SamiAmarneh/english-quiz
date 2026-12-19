@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اختبار prefer و would rather</title>
+<meta name="claude:search" content="An easy multiple-choice English grammar quiz on prefer, would rather, to and than, and well + past participle compound adjectives. Each question has three answer circles and a 10-second countdown ring; the page shows right or wrong at once and a final score with a review of mistakes. Arabic interface with English questions, like a classroom timed quiz or flashcard drill.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#0f6276,#082e38);--card:light-dark(#ffffff,#10232a);--ink:light-dark(#14262c,#e9f3f5);--soft:light-dark(#5b6e74,#9fb6bc);--line:light-dark(#d5e3e6,#24414a);--acc:#f4c430;--ok:#2f9e5b;--bad:#d64545;--teal:light-dark(#0f6276,#5cc3d6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:17px/1.55 Cairo,system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column;align-items:center;padding:20px 16px 40px}
+header{width:100%;max-width:720px;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+header h1{font-size:clamp(22px,4vw,32px);line-height:1.1;margin:0;font-weight:800}
+header span{font-weight:600;opacity:.85;white-space:nowrap}
+main{width:100%;max-width:720px;background:var(--card);border-radius:22px;padding:clamp(20px,4vw,36px);box-shadow:0 18px 40px #0004}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:10px}
+.bar{flex:1;height:10px;border-radius:9px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.ring{position:relative;width:78px;height:78px;flex:none}
+.ring svg{transform:rotate(-90deg);width:100%;height:100%}
+.ring circle{fill:none;stroke-width:8}
+.ring .bg{stroke:var(--line)}
+.ring .fg{stroke:var(--teal);stroke-linecap:round}
+.ring.low .fg{stroke:var(--bad)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:28px;font-weight:800}
+.ring.low b{color:var(--bad)}
+.q{direction:ltr;text-align:left;font-size:clamp(21px,3.6vw,27px);font-weight:600;line-height:1.35;margin:14px 0 22px}
+.q u{text-decoration:none;display:inline-block;min-width:70px;border-bottom:3px solid var(--acc)}
+.opts{direction:ltr;display:grid;gap:12px}
+.opt{display:flex;align-items:center;gap:14px;width:100%;min-height:58px;padding:10px 16px;border:2px solid var(--line);border-radius:16px;background:transparent;color:var(--ink);font:600 20px Cairo,sans-serif;text-align:left;cursor:pointer;transition:border-color .15s,background .15s}
+.opt:hover:not(:disabled){border-color:var(--teal)}
+.opt:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.opt .c{flex:none;width:40px;height:40px;border-radius:50%;border:3px solid var(--teal);display:grid;place-items:center;font-weight:800;color:var(--teal)}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}
+.opt.ok .c{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent)}
+.opt.bad .c{background:var(--bad);border-color:var(--bad);color:#fff}
+.opt:disabled{cursor:default}
+.fb{min-height:52px;margin-top:18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.fb p{margin:0;font-weight:800;font-size:20px}
+.fb p.ok{color:var(--ok)}.fb p.bad{color:var(--bad)}
+button.main{min-height:48px;padding:8px 26px;border:0;border-radius:14px;background:var(--acc);color:#1d1a0c;font:800 18px Cairo,sans-serif;cursor:pointer}
+button.main:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.start{text-align:center}
+.start h2{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:6px 0 10px}
+.start p{color:var(--soft);margin:0 0 6px}
+.big{font-size:clamp(56px,12vw,96px);font-weight:800;line-height:1;color:var(--teal);margin:10px 0}
+.rev{text-align:start;margin-top:22px;border-top:2px solid var(--line);padding-top:14px}
+.rev h3{margin:0 0 8px}
+.rev li{direction:ltr;text-align:left;margin-bottom:8px}
+.rev em{font-style:normal;color:var(--ok);font-weight:800}
+.hint{color:var(--soft);font-size:14px;margin-top:14px;text-align:center}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><h1>اختبار prefer و would rather</h1><span id="cnt"></span></header>
+<main id="app"></main>
+<p class="hint" style="color:#ffffffcc">مصدر الأسئلة: الوحدة 4، الحصة 3 و 4 · يمكنك الضغط على 1 أو 2 أو 3 للإجابة</p>
+
+<script>
+{
+const T = 10, DUR = 1500;
+const Q = [
+  ["Many tourists prefer culture ___ beach holidays.", ["to","than","from"], 0],
+  ["I'd rather travel by train ___ fly by plane.", ["to","than","and"], 1],
+  ["After <b>prefer</b>, we put the word ___ between the two choices.", ["than","or","to"], 2],
+  ["After <b>would rather</b>, we put the word ___ between the two choices.", ["than","to","for"], 0],
+  ["They prefer ___ to sightseeing.", ["study","studying","to studying"], 1],
+  ["My friends would rather ___ at home than go out.", ["staying","to stay","stay"], 2],
+  ["I would rather go on a history tour ___ visit an art gallery.", ["than","to","then"], 0],
+  ["She prefers healthy food ___ fast food.", ["than","to","of"], 1],
+  ["They would rather ___ football than play basketball.", ["play","playing","to play"], 0],
+  ["I would rather do my homework now than ___ it later.", ["doing","do","to do"], 1],
+  ["Their son prefers ___ computer games to playing football outside.", ["play","plays","playing"], 2],
+  ["We use <b>prefer</b> + a noun or the ___ form of a verb.", ["-ing","past","base"], 0],
+  ["We use <b>would rather</b> + the ___ form of the verb (without <i>to</i>).", ["-ing","infinitive","past"], 1],
+  ["<b>I'd rather</b> means:", ["I had rather","I did rather","I would rather"], 2],
+  ["I'd rather travel by train because I prefer ___ at things through the window.", ["looking","look","looked"], 0],
+  ["Today's ___ 'traveller' prefers culture.", ["well-inform","well-informed","good-informed"], 1],
+  ["They're normally very well ___ .", ["educate","educating","educated"], 2],
+  ["We use <b>well</b> + the ___ participle of the verb.", ["past","present","future"], 0],
+  ["We use a hyphen (-) between the two words when it comes ___ a noun.", ["after","before","without"], 1],
+  ["Which sentence is correct?", ["I prefer read books.","I'd rather to watch TV.","I'd rather read books than watch TV."], 2]
+];
+const app = document.getElementById('app'), cnt = document.getElementById('cnt');
+const L = ['1','2','3'];
+let s = {stage:'start', order:[], i:0, score:0, wrong:[]};
+let timer = null, next = null, left = T, end = 0, locked = false;
+
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const blank = t => t.replace('___', '<u>&nbsp;</u>');
+const stop = () => { cancelAnimationFrame(timer); clearTimeout(next); timer = next = null; };
+const save = () => window.claude?.hot?.snapshot?.(() => s);
+
+function startScreen() {
+  stop(); cnt.textContent = '';
+  app.innerHTML = `<div class="start">
+    <p>Unit 4 · Language and vocabulary study</p>
+    <h2>اختبار اختيار من متعدد</h2>
+    <p>${Q.length} سؤالاً سهلاً · 10 ثوانٍ لكل سؤال</p>
+    <p>اختر الدائرة الصحيحة قبل أن ينتهي الوقت</p>
+    <div style="margin-top:22px"><button class="main" id="go">ابدأ الاختبار</button></div></div>`;
+  document.getElementById('go').onclick = begin;
+}
+
+function begin() {
+  s = {stage:'quiz', order:shuffle(Q.map((_, k) => k)), i:0, score:0, wrong:[]};
+  save(); show();
+}
+
+function show() {
+  stop(); locked = false;
+  const q = Q[s.order[s.i]];
+  cnt.textContent = `السؤال ${s.i + 1} من ${Q.length}`;
+  app.innerHTML = `<div class="top">
+      <div class="bar"><i style="width:${s.i / Q.length * 100}%"></i></div>
+      <div class="ring" id="ring"><svg viewBox="0 0 80 80"><circle class="bg" cx="40" cy="40" r="34"/><circle class="fg" id="arc" cx="40" cy="40" r="34" stroke-dasharray="213.6" stroke-dashoffset="0"/></svg><b id="sec">${T}</b></div>
+    </div>
+    <div class="q">${blank(q[0])}</div>
+    <div class="opts">${q[1].map((o, k) => `<button class="opt" data-k="${k}"><span class="c">${L[k]}</span><span>${o}</span></button>`).join('')}</div>
+    <div class="fb" id="fb"></div>`;
+  app.querySelectorAll('.opt').forEach(b => b.onclick = () => pick(+b.dataset.k));
+  end = performance.now() + T * 1000;
+  tick();
+}
+
+function tick() {
+  const ms = Math.max(0, end - performance.now());
+  const sec = Math.ceil(ms / 1000);
+  const arc = document.getElementById('arc'), ring = document.getElementById('ring');
+  if (!arc) return;
+  arc.setAttribute('stroke-dashoffset', (213.6 * (1 - ms / (T * 1000))).toFixed(1));
+  document.getElementById('sec').textContent = sec;
+  ring.classList.toggle('low', sec <= 3);
+  if (ms <= 0) return pick(-1);
+  timer = requestAnimationFrame(tick);
+}
+
+function pick(k) {
+  if (locked) return;
+  locked = true; cancelAnimationFrame(timer);
+  const q = Q[s.order[s.i]], right = q[2];
+  const btns = app.querySelectorAll('.opt');
+  btns.forEach(b => b.disabled = true);
+  btns[right].classList.add('ok');
+  let msg;
+  if (k === right) { s.score++; msg = '<p class="ok">✔ صح! أحسنت</p>'; }
+  else {
+    if (k >= 0) btns[k].classList.add('bad');
+    s.wrong.push(s.order[s.i]);
+    msg = k < 0 ? '<p class="bad">⏰ انتهى الوقت!</p>' : '<p class="bad">✘ خطأ</p>';
+  }
+  s.i++; save();
+  const last = s.i >= Q.length;
+  document.getElementById('fb').innerHTML = msg + `<button class="main" id="nx">${last ? 'النتيجة' : 'التالي'}</button>`;
+  const go = () => last ? result() : show();
+  document.getElementById('nx').onclick = go;
+  next = setTimeout(go, DUR + 700);
+}
+
+function result() {
+  stop(); s.stage = 'done'; save();
+  cnt.textContent = '';
+  const pct = Math.round(s.score / Q.length * 100);
+  const word = pct >= 90 ? 'ممتاز! 🌟' : pct >= 70 ? 'جيد جداً!' : pct >= 50 ? 'جيد، استمر بالتدريب' : 'راجع القواعد وحاول مرة أخرى';
+  const rev = s.wrong.length ? `<div class="rev"><h3>راجع أخطاءك</h3><ol>${s.wrong.map(n => {
+      const q = Q[n]; return `<li>${q[0].replace('___', `<em>${q[1][q[2]]}</em>`)}${q[0].includes('___') ? '' : ` → <em>${q[1][q[2]]}</em>`}</li>`;
+    }).join('')}</ol></div>` : '';
+  app.innerHTML = `<div class="start"><h2>${word}</h2>
+    <div class="big">${s.score} / ${Q.length}</div><p>${pct}%</p>
+    <div style="margin-top:18px"><button class="main" id="again">أعد الاختبار</button></div></div>${rev}`;
+  document.getElementById('again').onclick = begin;
+}
+
+addEventListener('keydown', e => {
+  if (s.stage !== 'quiz' || locked) return;
+  const k = L.indexOf(e.key);
+  if (k >= 0) pick(k);
+});
+
+function boot(d) {
+  if (d && d.stage === 'quiz' && d.order?.length === Q.length && d.i < Q.length) { s = d; show(); }
+  else if (d && d.stage === 'done' && d.order?.length === Q.length) { s = d; result(); }
+  else startScreen();
+}
+window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>
